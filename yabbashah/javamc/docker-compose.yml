@@ -56,3 +56,20 @@ services:
         volumes:
             - ./data:/data:ro
             - ${BACKUP_DIR}:/backups
+
+    backup-sync:
+        container_name: backup-sync
+        image: ${LF_GIT}/linux/alpine:latest
+        restart: unless-stopped
+        volumes:
+            - ${BACKUP_DIR}:/source:ro
+            - ${CLONE_DIR}:/destination
+        entrypoint: /bin/sh
+        command: >
+            -c "
+            apk add --no-cache rsync &&
+            while true; do
+                sleep $(( $(date -d '04:30 tomorrow' +%s) - $(date +%s) ));
+                rsync -av --delete /source/ /destination/;
+            done
+            "
