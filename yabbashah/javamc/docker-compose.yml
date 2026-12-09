@@ -67,7 +67,7 @@ services:
         entrypoint: /bin/sh
         command: >
             -c "
-            apk add --no-cache rsync &&
+            apk add --no-cache rsync coreutils &&
             while true; do
                 sleep $(( $(date -d '04:30 tomorrow' +%s) - $(date +%s) ));
                 rsync -av --delete /source/ /destination/;
