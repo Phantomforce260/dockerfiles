@@ -1,0 +1,15 @@
+services:
+    vikunja:
+        # From vikunja/vikunja:2.8.0
+        image: ${LF_GIT}/apps/vikunja:2.8.0
+        restart: unless-stopped
+        container_name: vikunja
+        environment:
+            VIKUNJA_SERVICE_PUBLICURL: ${PUBLIC_URL}
+            VIKUNJA_SERVICE_SECRET: ${SERVICE_SECRET}
+            VIKUNJA_DATABASE_PATH: /db/vikunja.db
+        ports:
+            - 8015:3456
+        volumes:
+            - ./files:/app/vikunja/files
+            - ./db:/db
