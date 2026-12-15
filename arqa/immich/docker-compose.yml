@@ -1,14 +1,15 @@
 services:
     immich-server:
         container_name: immich-server
-        image: ghcr.io/immich-app/immich-server:v3
+        # From ghcr.io/immich-app/immich-server:v3
+        image: ${LF_GIT}/apps/immich/server:v3
         volumes:
             - ${HDD_MNTS}/immich:/data
             - /etc/localtime:/etc/localtime:ro
         env_file:
             - .env
         ports:
-            - 2283:2283
+            - 8016:2283
         depends_on:
             - redis
             - database
@@ -18,7 +19,8 @@ services:
 
     immich-machine-learning:
         container_name: immich-machine-learning
-        image: ghcr.io/immich-app/immich-machine-learning:v3
+        # From ghcr.io/immich-app/immich-machine-learning:v3
+        image: ${LF_GIT}/apps/immich/machine-learning:v3
         volumes:
             - ./model-cache:/cache
         env_file:
