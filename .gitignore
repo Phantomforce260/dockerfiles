@@ -1,4 +1,5 @@
 # GLOBAL ------------------------------------------------------------------
+
 *.env
 *.tar
 *.tar.gz
@@ -57,6 +58,12 @@
 */rxresume/data
 */rxresume/postgres_data
 
+*/vikunja/db
+*/vikunja/files
+
+*/immich/postgres
+*/immich/model-cache
+
 */samba/adri
 */samba/javi
 */samba/shared
@@ -83,13 +90,3 @@
 */whisper/hf_cache
 
 */models
-
-# MALEBOLGE ---------------------------------------------------------------
-
-*/caddy/data
-*/caddy/config
-*/caddy/Caddyfile
-
-*/registry/auth
-*/registry/data
-
