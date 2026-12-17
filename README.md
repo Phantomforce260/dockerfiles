@@ -49,6 +49,8 @@ services that run on one of its machines. Five of the six blocks are present tod
 | `vaultwarden/` | Password manager                                        | 8006         |
 | `minio/`       | S3-compatible object storage                            | 8011–8012    |
 | `rxresume/`    | Reactive Resume + PostgreSQL                            | 8013         |
+| `vikunja/`     | Vikunja Task Manager                                    | 8015         |
+| `immich/`      | Photo Gallery + Machine Learning + Redis + Posgres      | 8016         |
 | `excalidraw/`  | Excalidraw + realtime collaboration room                | 8008–8009    |
 | `samba/`       | SMB file shares                                         | host network |
 | `filebrowser/` | Web file browser                                        | 8099         |
