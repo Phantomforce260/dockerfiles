@@ -1,0 +1,53 @@
+networks:
+    rheia:
+        external: true
+
+services:
+    hindsight:
+        # From images.hindsight.ai/hindsight:latest
+        image: ${LF_GIT}/rheia/hindsight:latest
+        container_name: hindsight
+        restart: unless-stopped
+        stop_grace_period: 75s
+
+        ports:
+            # Backend/API
+            - "${PORT}:8888"
+            # UI on localhost only
+            - "127.0.0.1:${UI_PORT}:9999"
+        networks:
+            - rheia
+
+        environment:
+            # llama.cpp is OpenAI-compatible; the API key is unused by it
+            # but Hindsight requires a value to be set.
+            HINDSIGHT_API_LLM_PROVIDER: openai
+            HINDSIGHT_API_LLM_BASE_URL: ${LLAMA_BASE_URL}
+            HINDSIGHT_API_LLM_API_KEY: not-needed
+            HINDSIGHT_API_LLM_MODEL: ${LLM_MODEL}
+            HINDSIGHT_API_LLM_TIMEOUT: ${LLM_TIMEOUT}
+            HINDSIGHT_API_LLM_MAX_CONCURRENT: ${LLM_MAX_CONCURRENT}
+            # Local llama.cpp mishandles response_format on the small test
+            # model (extraction times out); prompt-only schema instead.
+            HINDSIGHT_API_LLM_OPENAI_COMPATIBLE_JSON_MODE: ${LLM_JSON_MODE}
+            HINDSIGHT_API_RETAIN_LLM_OPENAI_COMPATIBLE_JSON_MODE: ${LLM_JSON_MODE}
+            # Small local model: grammar-enforce structured output and cap
+            # completion tokens (defaults are unbounded/64000 and loop).
+            HINDSIGHT_API_LLM_STRICT_SCHEMA: ${LLM_STRICT_SCHEMA}
+            HINDSIGHT_API_RETAIN_OPTIONAL_FACT_DIMENSIONS: ${RETAIN_OPTIONAL_FACT_DIMENSIONS}
+            HINDSIGHT_API_RETAIN_MAX_COMPLETION_TOKENS: ${RETAIN_MAX_COMPLETION_TOKENS}
+            HINDSIGHT_API_CONSOLIDATION_MAX_COMPLETION_TOKENS: ${RETAIN_MAX_COMPLETION_TOKENS}
+            # Causal-link extraction makes the small test model run away
+            # on compound sentences; facts alone are what we need.
+            HINDSIGHT_API_RETAIN_EXTRACT_CAUSAL_LINKS: ${RETAIN_EXTRACT_CAUSAL_LINKS}
+            # Embeddings from the llama-embeddings container.
+            HINDSIGHT_API_EMBEDDINGS_PROVIDER: openai
+            HINDSIGHT_API_EMBEDDINGS_OPENAI_BASE_URL: ${EMBEDDINGS_BASE_URL}
+            HINDSIGHT_API_EMBEDDINGS_OPENAI_API_KEY: not-needed
+            HINDSIGHT_API_EMBEDDINGS_OPENAI_MODEL: ${EMBEDDINGS_MODEL}
+            # Texts here are short, but the embedding model ctx is 512:
+            # cap embedded input well under it.
+            HINDSIGHT_API_EMBEDDINGS_MAX_INPUT_TOKENS: ${EMBEDDINGS_MAX_INPUT_TOKENS}
+
+        volumes:
+            - ./hindsight-data:/home/hindsight/.pg0

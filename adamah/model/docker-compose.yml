@@ -3,10 +3,15 @@ networks:
         external: true
 
 services:
-    controller:
+    model:
         # From ghcr.io/ggml-org/llama.cpp:server
         image: ${LF_GIT}/apps/llama.cpp:server
-        container_name: llama-controller
+
+        # cuda version
+        # From ghcr.io/ggml-org/llama.cpp:server-cuda13
+        # image: ${LF_GIT}/apps/llama.cpp:server-cuda13
+
+        container_name: llama
         restart: unless-stopped
 
         ports:
@@ -14,12 +19,22 @@ services:
         networks:
             - rheia
 
+        # runtime: nvidia
+        # deploy:
+        #     resources:
+        #         limits:
+        #             memory: 28g
+        #  environment:
+        #      - NVIDIA_VISIBLE_DEVICES=all
+        #      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
         command: >
             --model /models/${MODEL}/model.gguf
             --host 0.0.0.0
             --port ${PORT}
             --ctx-size ${CTX_SIZE}
             --threads ${THREADS}
+            --n-gpu-layers ${GPU_LAYERS}
             --mlock
 
         volumes:

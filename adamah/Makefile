@@ -1,4 +1,9 @@
-SERVICES = $(shell find . -maxdepth 2 -name docker-compose.yml -exec dirname {} \; | sed 's|^\./||' | sort)
+# Services are listed explicitly, in startup order -- order matters:
+# hindsight verifies its LLM and embedding connections at startup, so it
+# must come up after model and embedding. New services must be added to
+# both lists by hand (down is the reverse of up).
+SERVICES := embedding model vision whisper kyutai hindsight
+DOWN_SERVICES := hindsight kyutai whisper vision model embedding
 
 up:
 	@for d in $(SERVICES); do \
@@ -7,7 +12,7 @@ up:
 	done
 
 down:
-	@for d in $(SERVICES); do \
+	@for d in $(DOWN_SERVICES); do \
 		echo "Stopping $$d..."; \
 		(cd $$d && docker compose down); \
 	done
