@@ -1,0 +1,27 @@
+networks:
+    rheia:
+        external: true
+
+services:
+    tools:
+        # build:
+        #     context: /home/adrian/Documents/Gitea/Rheia/Tools
+        # image: rheia-tools:local
+        image: ${LF_GIT}/rheia/tools:latest
+        container_name: tools
+        restart: unless-stopped
+
+        ports:
+            - "${PORT}:${PORT}"
+        networks:
+            - rheia
+
+        environment:
+            PORT: ${PORT}
+            SEARXNG_BASE_URL: ${SEARXNG_BASE_URL}
+            VISION_BASE_URL: ${VISION_BASE_URL}
+            ALLOW_PRIVATE_FETCH: ${ALLOW_PRIVATE_FETCH}
+            DEFAULT_LOCATION: ${DEFAULT_LOCATION}
+            SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID}
+            SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET}
+            SPOTIFY_REFRESH_TOKEN: ${SPOTIFY_REFRESH_TOKEN}

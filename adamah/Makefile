@@ -2,8 +2,8 @@
 # hindsight verifies its LLM and embedding connections at startup, so it
 # must come up after model and embedding. New services must be added to
 # both lists by hand (down is the reverse of up).
-SERVICES := embedding model vision whisper kyutai hindsight
-DOWN_SERVICES := hindsight kyutai whisper vision model embedding
+SERVICES := embedding model vision whisper search kyutai hindsight tools
+DOWN_SERVICES := tools hindsight kyutai search whisper vision model embedding
 
 up:
 	@for d in $(SERVICES); do \

@@ -4,16 +4,21 @@ networks:
 
 services:
     vision:
-        # From ghcr.io/ggml-org/llama.cpp:server-cuda13
-        image: ${LF_GIT}/apps/llama.cpp:server-cuda13
+        # CPU build for local dev (no NVIDIA GPU on this machine).
+        # From ghcr.io/ggml-org/llama.cpp:server
+        image: ${LF_GIT}/apps/llama.cpp:server
+
+        # CUDA build for the production server (has NVIDIA GPU):
+        # image: ${LF_GIT}/apps/llama.cpp:server-cuda13
         restart: unless-stopped
         volumes:
             - ${MODELS}:/models
         container_name: llama-vision
-        runtime: nvidia
-        environment:
-            - NVIDIA_VISIBLE_DEVICES=all
-            - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+        # runtime: nvidia
+        # environment:
+        #     - NVIDIA_VISIBLE_DEVICES=all
+        #     - NVIDIA_DRIVER_CAPABILITIES=compute,utility
 
         ports:
             - "${PORT}:${PORT}"
