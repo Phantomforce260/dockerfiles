@@ -64,6 +64,8 @@
 */immich/postgres
 */immich/model-cache
 
+*/navidrome/data
+
 */samba/adri
 */samba/javi
 */samba/shared
