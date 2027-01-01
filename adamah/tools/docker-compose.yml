@@ -4,9 +4,6 @@ networks:
 
 services:
     tools:
-        # build:
-        #     context: /home/adrian/Documents/Gitea/Rheia/Tools
-        # image: rheia-tools:local
         image: ${LF_GIT}/rheia/tools:latest
         container_name: tools
         restart: unless-stopped
@@ -15,7 +12,6 @@ services:
             - "${PORT}:${PORT}"
         networks:
             - rheia
-
         environment:
             PORT: ${PORT}
             SEARXNG_BASE_URL: ${SEARXNG_BASE_URL}

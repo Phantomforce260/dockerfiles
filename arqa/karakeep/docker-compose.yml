@@ -15,11 +15,9 @@ services:
 
         # From ghcr.io/karakeep-app/karakeep:release
         image: ${LF_GIT}/apps/karakeep:release
-
         ports:
             - 8002:3000
         <<: *network
-
         environment:
             MEILI_ADDR: http://meilisearch:7700
             BROWSER_WEB_URL: http://chrome:9222
@@ -28,7 +26,6 @@ services:
             CRAWLER_ALLOWED_INTERNAL_HOSTNAMES: .lunarflame.dev
         env_file:
             - .env
-
         volumes:
             - ./data:/data
 
@@ -38,9 +35,7 @@ services:
 
         # From gcr.io/zenika-hub/alpine-chrome:124
         image: ${LF_GIT}/linux/alpine/chrome:124
-
         <<: *network
-
         command:
             - --no-sandbox
             - --disable-gpu
@@ -56,13 +51,10 @@ services:
 
         # From getmeili/meilisearch:v1.41.0
         image: ${LF_GIT}/apps/meilisearch:v1.41.0
-
         <<: *network
-
         environment:
             MEILI_NO_ANALYTICS: true
         env_file:
             - .env
-
         volumes:
             - ./meilisearch:/meili_data

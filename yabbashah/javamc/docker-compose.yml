@@ -9,12 +9,10 @@ services:
 
         # From itzg/minecraft-server:latest
         image: ${LF_GIT}/apps/javamc-server:latest
-
         ports:
             - 25565:25565
         networks:
             mc-server:
-
         environment:
             EULA: "TRUE"
             MEMORY: ${MEMORY}
@@ -26,7 +24,6 @@ services:
             CREATE_CONSOLE_IN_PIPE: true
         tty: true
         stdin_open: true
-
         volumes:
             - ./data:/data
 
@@ -38,21 +35,17 @@ services:
 
         # From itzg/mc-backup:latest
         image: ${LF_GIT}/apps/javamc-server/backup:latest
-
         networks:
             mc-server:
-
         environment:
             RCON_HOST: javamc
             RCON_PORT: 25575
             RCON_PASSWORD: ${RCON_PASSWD}
-
             BACKUP_CRON_EXPRESSION: "0 4 * * *"
             TZ: "America/New_York"
             BACKUP_METHOD: tar
             PRUNE_BACKUPS_DAYS: 7
             INITIAL_DELAY: 2m
-
         volumes:
             - ./data:/data:ro
             - ${BACKUP_DIR}:/backups

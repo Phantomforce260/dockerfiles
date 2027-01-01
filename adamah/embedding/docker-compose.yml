@@ -8,15 +8,12 @@ services:
         image: ${LF_GIT}/apps/llama.cpp:server
         container_name: llama-embeddings
         restart: unless-stopped
-
         ports:
             - "${PORT}:${PORT}"
         networks:
             - rheia
-
         volumes:
             - ${MODELS}:/models
-
         command: >
             --model /models/${MODEL}/model.gguf
             --host 0.0.0.0

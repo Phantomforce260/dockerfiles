@@ -20,12 +20,9 @@ services:
         # From nextcloud:latest
         # The :mod tag is a custom image that includes ffmpeg for video encoding
         image: ${LF_GIT}/apps/nextcloud:mod
-
         ports:
             - 8000:80
-
         <<: *network
-
         environment:
             MYSQL_HOST: db
             MYSQL_USER: ${MYSQL_USER}
@@ -45,11 +42,9 @@ services:
             PHP_MAX_EXECUTION_TIME: 3600
         group_add:
             - 1001
-
         volumes:
             # Nextcloud internal data/config
             - ./data:/var/www/html
-
             # Samba-backed data (host mounts)
             - ${SAMBA_DIR}:/mnt/smb:rw
             - ${PSX}:/mnt/psx:rw
@@ -60,16 +55,13 @@ services:
 
         # From mariadb:10.11
         image: ${LF_GIT}/base/mariadb:10.11
-
         <<: *network
-
         environment:
             MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
             MYSQL_USER: ${MYSQL_USER}
             MYSQL_PASSWORD: ${MYSQL_PASSWORD}
             MYSQL_DATABASE: ${MYSQL_DATABASE}
         command: --transaction-isolation=READ-COMMITTED
-
         volumes:
             - ./mariadb:/var/lib/mysql
 
@@ -80,11 +72,9 @@ services:
 
         # From collabora/code:latest
         image: ${LF_GIT}/apps/collabora/code:latest
-
         <<: *network
         ports:
             - 8001:9980
-
         environment:
             - username=${CB_USER}
             - password=${CB_PASSWD}
@@ -101,10 +91,7 @@ services:
 
         # From redis:7-alpine
         image: ${LF_GIT}/linux/alpine/redis:7
-
         <<: *network
-
         command: redis-server --save 60 1 --loglevel warning
-
         volumes:
             - ./redis:/data

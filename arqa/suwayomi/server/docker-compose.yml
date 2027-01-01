@@ -5,10 +5,8 @@ services:
 
         # From ghcr.io/suwayomi/suwayomi-server:latest
         image: ${LF_GIT}/apps/suwayomi/server:latest
-
         ports:
             - 8005:5000
-
         environment:
             - AUTH_MODE=ui_login
             - AUTH_USERNAME=${AUTH_USER}
@@ -27,7 +25,6 @@ services:
 
         # From ghcr.io/thephaseless/byparr:latest
         image: ${LF_GIT}/apps/byparr:latest
-
         init: true
         environment:
             - TZ=${TZ}

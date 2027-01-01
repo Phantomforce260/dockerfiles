@@ -5,7 +5,6 @@ services:
 
         # From pihole/pihole:latest
         image: ${LF_GIT}/apps/pihole:latest
-
         ports:
             - 8003:80
             # DNS Ports
@@ -20,6 +19,5 @@ services:
             - NET_ADMIN
             - SYS_TIME
             - SYS_NICE
-
         volumes:
             - ./etc-pihole:/etc/pihole

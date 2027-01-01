@@ -10,7 +10,7 @@ services:
             - db
 
         # Use the github image if git.lunarflame.dev is down
-        #image: ghcr.io/phantomforce260/apps/gitea:1.25.2
+        # image: ghcr.io/phantomforce260/gitea:1.25.2
 
         # From docker.gitea.com/gitea:1.25.2
         image: ${LF_GIT}/apps/gitea:1.25.2
@@ -20,7 +20,6 @@ services:
             - 2222:2222
         networks:
             - gitea
-
         environment:
             - USER_UID=1000
             - USER_GID=1000
@@ -36,7 +35,6 @@ services:
             - GITEA__server__SSH_DOMAIN=${SSH_DOMAIN}
             - GITEA__service__DISABLE_REGISTRATION=true
             - GITEA__service__REQUIRE_SIGNIN_VIEW=true
-
         volumes:
             - ${HDD_MNTS}/gitea/data:/data
             - /etc/timezone:/etc/timezone:ro
@@ -47,19 +45,16 @@ services:
         restart: unless-stopped
 
         # Use the github image if git.lunarflame.dev is down
-        # image: ghcr.io/phantomforce260/base/mysql:8
+        # image: ghcr.io/phantomforce260/mysql:8
 
         # From docker.io/library/mysql:8
         image: ${LF_GIT}/base/mysql:8
-
         networks:
             - gitea
-
         environment:
             - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
             - MYSQL_USER=${MYSQL_USER}
             - MYSQL_PASSWORD=${MYSQL_PASSWORD}
             - MYSQL_DATABASE=${MYSQL_DATABASE}
-
         volumes:
             - ./mysql:/var/lib/mysql

@@ -23,10 +23,8 @@ services:
 
         # From filebrowser/filebrowser:latest
         image: ${LF_GIT}/apps/filebrowser:latest
-
         ports:
             - 8099:80
-
         volumes:
             - ${BROWSER_ROOT}:/srv
             - ./appdata/filebrowser:/database

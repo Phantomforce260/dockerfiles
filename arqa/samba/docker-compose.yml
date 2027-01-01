@@ -5,7 +5,6 @@ services:
 
         # From alpine:latest
         image: ${LF_GIT}/linux/alpine:latest
-
         command:
             - /bin/sh
             - -c
@@ -26,7 +25,6 @@ services:
               # Apply ACLs from host files
               find /shares -type d -exec setfacl -M /tmp/dir.acl {} \; &&
               find /shares -type f -exec setfacl -M /tmp/file.acl {} \;
-
         volumes:
             - ${SAMBA_DIR}:/shares
             - /tmp/file.acl:/tmp/file.acl:ro
@@ -41,9 +39,7 @@ services:
 
         # From dperson/samba:latest
         image: ${LF_GIT}/apps/samba:latest
-
         network_mode: host
-
         environment:
             - USERID=1000
             - GROUPID=1000
@@ -56,7 +52,6 @@ services:
             -s "javi;/data/javi;${MNT_OPT};javi"
             -s "shared;/data/shared;${MNT_OPT};adrian,javi"
             -s "psx;/data/psx;${MNT_OPT};adrian"
-
         volumes:
             - ${SAMBA_DIR}/adri:/data/adri:z
             - ${SAMBA_DIR}/javi:/data/javi:z

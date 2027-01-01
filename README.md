@@ -21,43 +21,47 @@ services that run on one of its machines. Five of the six blocks are present tod
 | `thebel/`   | Edge, networking, and monitoring              |
 | `arqa/`     | Self-hosted web applications                  |
 | `yabbashah/`| Minecraft server                              |
-| `tziah/`    | Containerized CLI tools                       |
+| `tziah/`    | API Endpoints and Services                    |
 | `harabah/`  | *Planned — not yet present*                   |
 | `adamah/`   | Local AI / machine-learning services          |
 
 ## Services
 
-### thebel — Edge & infrastructure
+### Garden of the Secular: Thebel
+Edge & infrastructure
 
 | Directory        | Service                        | Host port(s)      |
 |------------------|--------------------------------|-------------------|
+| `portainer/`     | Portainer server + agent       | 8000–8001, 9002   |
 | `nginx/`         | Nginx Proxy Manager            | 80, 443, 8002     |
 | `pihole/`        | DNS + ad blocking              | 53, 8003          |
-| `portainer/`     | Portainer server + agent       | 8000–8001, 9002   |
 | `wireguard/`     | WireGuard dashboard            | 8004, 51820/udp   |
 | `smokeping/`     | Network latency monitoring     | 8005              |
 
-### arqa — Web apps
+### Garden of the Visages: Arqa
+Web apps
 
 | Directory      | Stack                                                   | Host port(s) |
 |----------------|---------------------------------------------------------|--------------|
 | `nextcloud/`   | Nextcloud + Collabora + MariaDB + Redis                 | 8000–8001    |
-| `gitea/`       | Gitea + MySQL                                           | 8010, 2222   |
+| `karakeep/`    | Karakeep + Meilisearch + headless Chrome                | 8002         |
 | `jellyfin/`    | Media server                                            | 8003         |
 | `romm/`        | RomM + MariaDB + Valkey                                 | 8004         |
-| `karakeep/`    | Karakeep + Meilisearch + headless Chrome                | 8002         |
+| `suwayomi/`    | Suwayomi + helper + Byparr                              | 8005, 8014   |
 | `vaultwarden/` | Password manager                                        | 8006         |
+| `formrelay/`   | Custom tool for form submissions on static sites.       | 8007         |
+| `excalidraw/`  | Excalidraw + realtime collaboration room                | 8008–8009    |
+| `gitea/`       | Gitea + MySQL                                           | 8010, 2222   |
 | `minio/`       | S3-compatible object storage                            | 8011–8012    |
 | `rxresume/`    | Reactive Resume + PostgreSQL                            | 8013         |
 | `vikunja/`     | Vikunja Task Manager                                    | 8015         |
 | `immich/`      | Photo Gallery + Machine Learning + Redis + Posgres      | 8016         |
-| `excalidraw/`  | Excalidraw + realtime collaboration room                | 8008–8009    |
+| `navidrome/`   | Music Player                                            | 8017         |
 | `samba/`       | SMB file shares                                         | host network |
 | `filebrowser/` | Web file browser                                        | 8099         |
-| `suwayomi/`    | Suwayomi + helper + Byparr                              | 8005, 8014   |
-| `formrelay/`   | Custom tool for form submissions on static sites.       | 8007         |
 
-### yabbashah — Minecraft
+### Garden of the Uncouth: Yabbashah
+Minecraft
 
 | Directory    | Service                                             | Host port |
 |--------------|-----------------------------------------------------|-----------|
@@ -66,18 +70,20 @@ services that run on one of its machines. Five of the six blocks are present tod
 
 Both attach to the external `mc-server` network.
 
-### tziah — CLI tools
+### Garden of the Extravagant: Tziah 
+API Services
 
-| Directory      | Tool                    | Port         |
-|----------------|-------------------------|--------------|
-| `btop/`        | Resource monitor        | host network |
-| `lazydocker/`  | Docker TUI              | —            |
-| `lazygit/`     | Git TUI                 | —            |
-| `magick/`      | ImageMagick CLI         | —            |
-| `skopeo/`      | Container image CLI     | —            |
-| `webtop/`      | Browser-based btop      | 7681         |
+| Directory      | Tool                                  | Port         |
+|----------------|---------------------------------------|--------------|
+| `meteo/`       | Open-Meteo Weather Forecasting        | 8000-8001    |
+| `streetmap/`   | OpenStreetMap Location Services       | 8002         |
 
-### adamah — AI & ML
+
+### Garden of the Scorched: Harabah 
+Not Yet Implemented
+
+### Garden of the Melancholy: Adamah
+AI & ML
 
 | Directory    | Service                                  | Host port |
 |--------------|------------------------------------------|-----------|

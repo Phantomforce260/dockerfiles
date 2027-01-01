@@ -9,7 +9,6 @@ services:
         container_name: hindsight
         restart: unless-stopped
         stop_grace_period: 75s
-
         ports:
             # Backend/API
             - "${PORT}:8888"
@@ -17,7 +16,6 @@ services:
             - "127.0.0.1:${UI_PORT}:9999"
         networks:
             - rheia
-
         environment:
             # llama.cpp is OpenAI-compatible; the API key is unused by it
             # but Hindsight requires a value to be set.

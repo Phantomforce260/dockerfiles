@@ -6,18 +6,14 @@ services:
     whisper:
         container_name: whisper
         restart: unless-stopped
-
         image: ${LF_GIT}/rheia/whisper:latest
-
         ports:
             - "${PORT}:${PORT}"
         networks:
             - rheia
-
         environment:
             - HOST=0.0.0.0
             - PORT=${PORT}
             - HF_HOME=/cache/huggingface
-
         volumes:
             - ./hf_cache:/cache/huggingface

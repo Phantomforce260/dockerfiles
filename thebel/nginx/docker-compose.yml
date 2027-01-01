@@ -4,7 +4,7 @@ services:
         restart: unless-stopped
 
         # Use the github image if git.lunarflame.dev is down
-        #image: ghcr.io/phantomforce260/apps/nginx-proxy-manager:latest
+        # image: ghcr.io/phantomforce260/nginx-proxy-manager:latest
 
         # From jc21/nginx-proxy-manager:latest
         image: ${LF_GIT}/apps/nginx-proxy-manager:latest

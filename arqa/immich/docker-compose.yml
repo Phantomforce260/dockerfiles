@@ -18,9 +18,9 @@ services:
             disable: false
 
     immich-machine-learning:
-        container_name: immich-machine-learning
         # From ghcr.io/immich-app/immich-machine-learning:v3
         image: ${LF_GIT}/apps/immich/machine-learning:v3
+        container_name: immich-machine-learning
         volumes:
             - ./model-cache:/cache
         env_file:

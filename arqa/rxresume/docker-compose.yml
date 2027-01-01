@@ -9,7 +9,6 @@ services:
                 condition: service_healthy
         dns:
             - ${DNS_SERVER}
-
         ports:
             - 8013:3000
         env_file:

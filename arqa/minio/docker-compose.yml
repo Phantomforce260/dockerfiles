@@ -5,15 +5,12 @@ services:
 
         # From minio/minio:latest
         image: ${LF_GIT}/apps/minio:latest
-
         ports:
             - 8012:9000 # API
             - 8011:9001 # Console UI
-
         environment:
             MINIO_ROOT_USER: ${ROOT_USERNAME}
             MINIO_ROOT_PASSWORD: ${ROOT_PASSWORD}
         command: server /data --console-address ":9001"
-
         volumes:
             - ${HDD_MNTS}/minio:/data
