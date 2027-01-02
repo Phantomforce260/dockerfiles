@@ -1,0 +1,25 @@
+services:
+    nominatim:
+        # From mediagis/nominatim:5.3
+        image: ${LF_GIT}/api/nominatim:5.3
+        container_name: nominatim
+        restart: unless-stopped
+        # Postgres parallel workers need more than Docker's default
+        # 64MB /dev/shm; import fails with DiskFull otherwise.
+        shm_size: 2gb
+        ports:
+            - 8003:8080
+        environment:
+            # Same Geofabrik extract the tziah Overpass service imports.
+            PBF_URL: https://download.geofabrik.de/north-america/us-northeast-latest.osm.pbf
+            # Available for later; UPDATE_MODE stays "none" until
+            # continuous replication is wanted (import-once for v1).
+            REPLICATION_URL: https://download.geofabrik.de/north-america/us-northeast-updates/
+            UPDATE_MODE: "none"
+        volumes:
+            # NOTE: no flatnode mount. osm2pgsql sizes the flatnode
+            # file by the maximum node ID in the extract (global ID
+            # space), which ballooned past 60GB for us-northeast and
+            # cannot fit tziah's disk. Import on a workstation with
+            # RAM to spare, then copy nominatim-db over (README.md).
+            - ./nominatim-db:/var/lib/postgresql/16/main
