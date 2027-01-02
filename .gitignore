@@ -82,7 +82,10 @@
 */meteo/wx_data
 */meteo/geo_data
 
-*/streetmap/overpass-db
+*/overpass/overpass-db
+*/nominatim/nominatim-db
+*/streetmap/data
+*/streetmap/work
 
 # ADAMAH ----------------------------------------------------------------
 

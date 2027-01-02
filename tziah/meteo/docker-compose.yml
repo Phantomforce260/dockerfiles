@@ -20,7 +20,7 @@ services:
         command: ["sync", "dwd_icon", "temperature_2m", "--past-days", "2", "--repeat-interval", "1"]
     geocoding:
         # Built from github.com/open-meteo/geocoding-api
-        image: ${LF_GIT}/api/openmeteo/geocoding
+        image: ${LF_GIT}/api/open-meteo/geocoding
         container_name: meteo-geocoding
         restart: unless-stopped
         user: "0"
