@@ -1,21 +1,9 @@
 services:
-    overpass:
-        image: wiktorn/overpass-api:latest
-        container_name: overpass
+    streetmap:
+        image: ${LF_GIT}/apps/streetmap:latest
+        container_name: streetmap
         restart: unless-stopped
         ports:
-            - 8002:80
-        environment:
-            OVERPASS_MODE: init
-            OVERPASS_META: "no"
-            OVERPASS_USE_AREAS: false
-            OVERPASS_PLANET_URL: https://download.geofabrik.de/north-america/us-northeast-latest.osm.pbf
-            OVERPASS_DIFF_URL: https://download.geofabrik.de/north-america/us-northeast-updates/
-            # The importer expects .osm.bz2, so convert the PBF first.
-            # Must use pbzip2, multistream breaks the entrypoint step.
-            OVERPASS_PLANET_PREPROCESS: >-
-                mv /db/planet.osm.bz2 /db/planet.osm.pbf &&
-                osmium cat -o /db/planet.osm.bz2 /db/planet.osm.pbf &&
-                rm /db/planet.osm.pbf
+            - 8004:80
         volumes:
-            - ./overpass-db:/db
+            - ./data/ne.pmtiles:/srv/tiles/ne.pmtiles:ro
